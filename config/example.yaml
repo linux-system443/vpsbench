@@ -1,0 +1,82 @@
+# VPSBench Configuration
+# Copy to vpsbench.yaml, ~/.config/vpsbench/config.yaml, or /etc/vpsbench/config.yaml
+
+# Profile: gaming, minecraft, general
+profile: gaming
+
+# Timeout in seconds for the entire benchmark
+timeout: 600
+
+# Verbose output
+verbose: false
+
+# CPU benchmark settings
+cpu:
+  single_core_duration: 10    # seconds per test
+  multi_core_duration: 10
+  sustained_duration: 300     # 5 minutes for full, 60 for quick
+  sustained_interval: 30      # seconds between measurements
+  operations_per_test: 1000000
+
+# Memory benchmark settings
+memory:
+  block_size: "1G"
+  test_duration: 10
+
+# Disk benchmark settings
+disk:
+  test_dir: /tmp/vpsbench_disk_test
+  test_size: "256M"
+  sequential_block_size: "1M"
+  random_block_size: "4K"
+  random_iodepth: 32
+  random_numjobs: 4
+  mixed_read_pct: 70
+  fsync_count: 1000
+  fsync_block_size: "4K"
+  ioengine: libaio
+  direct_io: true
+
+# Network benchmark settings
+network:
+  ping_count: 20
+  ping_timeout: 5
+  # Anycast endpoints (always tested) - measures general Internet latency
+  regions:
+    Cloudflare: "1.1.1.1"
+    Google DNS: "8.8.8.8"
+    OpenDNS: "208.67.222.222"
+    Quad9: "9.9.9.9"
+  # Regional endpoints (empty by default)
+  # Configure with KNOWN FIXED IPs for geographic game-server latency testing.
+  # Do NOT use anycast/CDN IPs here.
+  # regional_endpoints:
+  #   Singapore: "1.2.3.4"
+  #   US East: "5.6.7.8"
+  iperf3_servers:
+    default: "iperf.he.net"
+  iperf3_duration: 10
+  iperf3_parallel: 1
+
+# Docker benchmark settings
+docker:
+  enabled: true
+  container_image: "python:3.12-slim"
+  test_duration: 10
+
+# Minecraft benchmark settings
+minecraft:
+  enabled: true
+  version: "1.21.1"
+  ram: "2G"
+  simulated_player_counts: [0, 5, 10, 20, 30]
+  test_duration_per_level: 120
+  world_type: flat
+
+# Contention test settings
+contention:
+  cpu_stress_workers: 0      # 0 = auto-detect
+  disk_stress_workers: 2
+  disk_stress_size: "128M"
+  pre_test_duration: 30
+  stress_duration: 60
