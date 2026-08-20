@@ -1,5 +1,29 @@
 # Installation Guide
 
+## One-Command Install (Recommended)
+
+Install VPSBench on any supported Linux VPS with one command:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/linux-system443/vpsbench/main/install.sh | bash
+```
+
+Then run:
+
+```bash
+vpsbench quick
+```
+
+**Note:** The installer requires root/sudo privileges to install system dependencies.
+
+The installer will:
+- Detect your package manager (apt, dnf, yum, pacman)
+- Install required system dependencies (Python 3, fio, sysbench, iputils-ping, git)
+- Create a virtual environment at `/opt/vpsbench/venv`
+- Install VPSBench into the virtual environment
+- Create a global `vpsbench` command at `/usr/local/bin/vpsbench`
+- Verify the installation with `vpsbench --version`
+
 ## Prerequisites
 
 - Python 3.10 or later

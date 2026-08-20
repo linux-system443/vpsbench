@@ -8,11 +8,27 @@ A production-quality CLI tool for benchmarking VPS performance specifically for 
 
 ## Quick Start
 
-```bash
-cd /root/vpsbench
-source .venv/bin/activate
+### One-Command Install
 
-# Install
+Install VPSBench on any supported Linux VPS with one command:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/linux-system443/vpsbench/main/install.sh | bash
+```
+
+Then run:
+
+```bash
+vpsbench quick
+```
+
+**Note:** The installer requires root/sudo privileges to install system dependencies.
+
+### Manual Install
+
+```bash
+git clone https://github.com/linux-system443/vpsbench.git
+cd vpsbench
 pip install -e .
 
 # Run quick benchmark (~2 minutes)
