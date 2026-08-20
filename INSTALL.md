@@ -15,7 +15,7 @@ pip install vpsbench
 ## Install from Source
 
 ```bash
-git clone https://github.com/vpsbench/vpsbench.git
+git clone https://github.com/linux-system443/vpsbench.git
 cd vpsbench
 pip install .
 ```
@@ -23,7 +23,7 @@ pip install .
 ## Development Install
 
 ```bash
-git clone https://github.com/vpsbench/vpsbench.git
+git clone https://github.com/linux-system443/vpsbench.git
 cd vpsbench
 pip install -e ".[dev]"
 ```
